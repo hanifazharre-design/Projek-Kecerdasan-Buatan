@@ -1,0 +1,593 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css');
+
+/* ========================================================= */
+/* GLOBAL APP THEME (PREMIUM MODERN)                         */
+/* ========================================================= */
+html, body, [class*="css"] {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+}
+.stApp {
+    background: #f8fafc;
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(253,16%,7%,0.03) 0, transparent 50%), 
+        radial-gradient(at 50% 0%, hsla(225,39%,30%,0.03) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, hsla(339,49%,30%,0.03) 0, transparent 50%);
+    background-attachment: fixed;
+}
+/* Force Text Color in Markdown to be Dark (Overrides Streamlit Dark Mode Default) */
+.stMarkdown p, .stMarkdown li, .stMarkdown span {
+    color: #1e293b !important;
+}
+h1, h2, h3, h4 {
+    color: #0f172a !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em;
+}
+#MainMenu { visibility: hidden; }
+header[data-testid="stHeader"] { background: transparent; }
+[data-testid="stSidebarNav"] { display: none; }
+
+/* Hide Sidebar Collapse Button */
+[data-testid="collapsedControl"], 
+[data-testid="stSidebarCollapseButton"] {
+    display: none !important;
+}
+
+/* =========================================
+   3. SIDEBAR & NAVIGATION STYLING (DARK ENTERPRISE THEME)
+   ========================================= */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #1E3A8A 0%, #1D4ED8 100%) !important;
+    border-right: none;
+    box-shadow: 2px 0 20px rgba(0,0,0,0.1);
+    border-radius: 0 16px 16px 0;
+    overflow: hidden !important;
+}
+/* Reduce top padding and disable scroll */
+[data-testid="stSidebar"] > div:first-child { 
+    padding-top: 24px !important; 
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    overflow: hidden !important;
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+[data-testid="stSidebar"] > div:first-child::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* Custom Header */
+.sb-header-native { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 32px; margin-top: -55px !important; }
+.sb-header-native img { width: 72px; height: 72px; border-radius: 12px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); object-fit: cover;}
+.sb-header-native .title-wrap { display: flex; flex-direction: column; gap: 4px; padding-top: 4px;}
+.sb-header-native h2 { margin: 0; font-size: 16px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; line-height: 1.2; }
+.sb-header-native h4 { margin: 0; font-size: 13px; font-weight: 600; color: #FFFFFF; opacity: 0.9; margin-top: 2px; }
+.sb-header-native p { margin: 0; font-size: 11px; color: #8AA4C4; margin-top: 2px; font-weight: 500; }
+.sb-badge-native { 
+    display: inline-block; padding: 3px 8px; background: rgba(56, 189, 248, 0.15); color: #38BDF8; 
+    border-radius: 20px; font-size: 9px; font-weight: 700; margin-top: 6px; border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+/* Custom Nav Label */
+.nav-label-native { 
+    font-size: 0.8rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 16px; margin-top: 10px; display: flex; align-items: center; gap: 8px; 
+}
+
+/* Sidebar Radio Buttons Container */
+[data-testid="stRadio"] {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 32px;
+}
+
+/* 🚨 EXTREME RULE: HIDE NATIVE RADIO CIRCLES COMPLETELY 🚨 */
+/* Streamlit often renders the circle as an SVG or a specific input */
+[data-testid="stRadio"] svg,
+[data-testid="stRadio"] input[type="radio"],
+[data-testid="stRadio"] [role="radio"] {
+    display: none !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Hide empty divs that might be the circle container */
+
+
+/* REMOVE CLICK FOCUS BOXES (KOTAK-KOTAK SAAT DIKLIK) */
+[data-testid="stRadio"] *,
+[data-testid="stRadio"] *:focus,
+[data-testid="stRadio"] *:focus-within,
+[data-testid="stRadio"] *:focus-visible,
+[data-testid="stRadio"] *:active {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Hide top-level radio label explicitly */
+[data-testid="stWidgetLabel"] {
+    display: none !important;
+}
+
+/* Menu Item Styling */
+[data-testid="stRadio"] div[role="radiogroup"] label {
+    padding: 12px 8px !important;
+    height: 48px !important;
+    border-radius: 8px !important;
+    margin-bottom: 4px !important;
+    transition: all 0.2s ease;
+    cursor: pointer !important;
+    background: transparent;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    position: relative;
+}
+
+[data-testid="stRadio"] div[role="radiogroup"] label:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Removed hardcoded margins and fixed CSS syntax errors */
+
+/* Active State Styling - Solid Block */
+[data-testid="stRadio"] label:has(input:checked) {
+    background: #2E78C7 !important;
+    border-radius: 16px !important;
+    padding: 16px !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,.15) !important;
+    position: relative;
+    border-left: none !important;
+}
+
+/* Move cyan line to ::after to avoid conflict with icons on ::before */
+[data-testid="stRadio"] label::after {
+    display: none !important;
+}
+[data-testid="stRadio"] label:has(input:checked)::after {
+    content: '' !important;
+    display: block !important;
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 60%;
+    width: 5px;
+    background: #22D3EE !important;
+    border-radius: 10px;
+}
+
+[data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) p {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
+[data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked)::before {
+    color: #22D3EE !important;
+    transform: scale(1.05) !important;
+}
+
+[data-testid="stRadio"] div[role="radiogroup"] label p {
+    font-weight: 600 !important;
+    font-size: 17px !important;
+    letter-spacing: 0.2px;
+    color: #FFFFFF !important; /* White text for unselected */
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+
+[data-testid="stRadio"] div[role="radiogroup"] label div:last-child {
+    margin-left: 0 !important;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* LUCIDE ICONS WILL BE APPENDED HERE */
+[data-testid="stRadio"] div[role="radiogroup"] label::before {
+    content: '' !important;
+    width: 22px !important;
+    height: 22px !important;
+    display: block !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    margin-right: 8px !important;
+    transition: all 0.25s ease !important;
+    flex-shrink: 0 !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+[data-testid="stRadio"] div[role="radiogroup"] label:hover::before {
+    transform: scale(1.05) !important;
+}
+
+/* HIDE NATIVE STREAMLIT MULTIPAGE SIDEBAR */
+[data-testid="stSidebarNav"] {
+    display: none !important;
+}
+
+/* Footer */
+.sb-footer-native { 
+    margin-top: auto; 
+    text-align: left; padding: 0 16px; font-size: 12px; color: #8AA4C4; font-weight: 500; line-height: 1.6;
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; padding-bottom: 32px;
+}
+
+/* ========================================================= */
+/* DASHBOARD & COMPONENT STYLES                              */
+/* ========================================================= */
+.dash-title { color: #0f172a; font-weight: 800; font-size: 2.2rem; margin-bottom: 24px; letter-spacing: -0.04em; }
+.dash-subtitle { color: #64748b; font-size: 1.15rem; margin-bottom: 40px; line-height: 1.6; }
+
+/* Glassmorphism Cards */
+.glass-card { 
+    background: rgba(255, 255, 255, 0.6); 
+    backdrop-filter: blur(16px); 
+    -webkit-backdrop-filter: blur(16px); 
+    border-radius: 24px; 
+    border: 1px solid rgba(255, 255, 255, 0.8); 
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.06); 
+    padding: 32px; 
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+.glass-card:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 20px 40px -10px rgba(79, 70, 229, 0.1); 
+    border-color: rgba(255, 255, 255, 1);
+}
+
+/* Stats Cards */
+.stat-card { 
+    background: rgba(255, 255, 255, 0.9); 
+    border-radius: 24px; 
+    padding: 24px; 
+    text-align: center; 
+    box-shadow: 0 4px 20px -2px rgba(0,0,0,0.03); 
+    border: 1px solid rgba(255, 255, 255, 1); 
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    position: relative;
+    overflow: hidden;
+}
+.stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+    opacity: 0; transition: opacity 0.3s ease;
+}
+.stat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px -5px rgba(0,0,0,0.08); }
+.stat-card:hover::before { opacity: 1; }
+.stat-val { font-size: 2.2rem; font-weight: 800; color: #0f172a; margin: 12px 0 4px 0; letter-spacing: -0.05em; }
+
+/* Timeline Container (Cara Kerja) */
+.timeline-container { display: flex; justify-content: space-between; align-items: center; overflow-x: auto; padding: 24px 8px; gap: 20px; }
+.timeline-step { 
+    min-width: 160px; text-align: center; background: rgba(255, 255, 255, 0.8); 
+    padding: 24px 16px; border-radius: 20px; box-shadow: 0 8px 24px -4px rgba(0,0,0,0.04); 
+    border: 1px solid rgba(255,255,255,0.9); position: relative; flex: 1;
+    backdrop-filter: blur(10px); transition: transform 0.3s ease;
+}
+.timeline-step:hover { transform: scale(1.05); }
+
+/* Feature Cards */
+.feat-card { 
+    background: rgba(255, 255, 255, 0.8); padding: 28px; border-radius: 24px; 
+    border: 1px solid rgba(255,255,255,1); box-shadow: 0 4px 20px -2px rgba(0,0,0,0.03); 
+    margin-bottom: 20px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    position: relative; overflow: hidden;
+}
+.feat-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px -5px rgba(0,0,0,0.08); }
+.feat-card-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+    font-size: 1.5rem; margin-bottom: 16px; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15);
+}
+
+/* Tech Badges */
+.tech-badge { 
+    background: rgba(255, 255, 255, 0.8); color: #334155; font-weight: 600; 
+    padding: 10px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,1); 
+    display: inline-flex; align-items: center; gap: 8px; margin: 6px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02); transition: all 0.3s ease; backdrop-filter: blur(5px);
+}
+.tech-badge:hover { background: #4f46e5; color: #ffffff; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(79, 70, 229, 0.2); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in { animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+/* ========================================================= */
+/* BUTTONS, UPLOADERS & INPUTS                               */
+/* ========================================================= */
+[data-testid="stFileUploadDropzone"] { 
+    background-color: rgba(255, 255, 255, 0.5); border: 2px dashed #cbd5e1; 
+    border-radius: 24px; padding: 48px; transition: all 0.3s ease; 
+    backdrop-filter: blur(10px);
+}
+[data-testid="stFileUploadDropzone"]:hover { 
+    border-color: #4f46e5; background-color: rgba(224, 231, 255, 0.5); 
+}
+
+/* Primary Button Premium */
+button[kind="primary"] { 
+    background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%) !important; 
+    color: #ffffff !important; border-radius: 14px !important; border: none !important; 
+    padding: 0.75rem 1.5rem !important; font-weight: 700 !important; width: 100%; 
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; 
+    box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.4) !important; 
+    letter-spacing: 0.02em;
+}
+button[kind="primary"]:hover { 
+    transform: translateY(-3px); box-shadow: 0 12px 25px -4px rgba(79, 70, 229, 0.5) !important; 
+    background: linear-gradient(135deg, #4338ca 0%, #2563eb 100%) !important;
+}
+
+/* Secondary Button Premium */
+button[kind="secondary"] { 
+    background-color: rgba(255, 255, 255, 0.9) !important; color: #4f46e5 !important; 
+    border: 1px solid rgba(226, 232, 240, 1) !important; border-radius: 14px !important; 
+    padding: 0.75rem 1.5rem !important; font-weight: 700 !important; width: 100%; 
+    transition: all 0.3s ease !important; box-shadow: 0 4px 12px -2px rgba(0,0,0,0.03) !important;
+}
+button[kind="secondary"]:hover { 
+    background-color: #ffffff !important; border-color: #c7d2fe !important; 
+    transform: translateY(-3px); box-shadow: 0 8px 20px -2px rgba(79, 70, 229, 0.1) !important;
+}
+
+/* ========================================================= */
+/* ALERTS & INFO CARDS                                       */
+/* ========================================================= */
+.info-card { 
+    background-color: rgba(255, 255, 255, 0.9); padding: 32px; border-radius: 20px; 
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05); border: 1px solid rgba(255,255,255,1); 
+    margin-bottom: 24px; transition: transform 0.3s ease; position: relative; overflow: hidden;
+}
+.info-card:hover { transform: translateY(-3px); box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.08); }
+.info-card h4 { color: #0f172a; font-weight: 800; font-size: 1.25rem; margin-bottom: 12px; margin-top: 0; }
+.info-card p { color: #475569; line-height: 1.7; }
+
+div[data-testid="stAlert"] { 
+    border-radius: 16px; border: none; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); 
+    backdrop-filter: blur(5px);
+}
+/* Force text inside alerts (warning, info, success, error) to be dark */
+div[data-testid="stAlert"] * {
+    color: #1e293b !important;
+}
+
+/* Force Tab headers to be dark and visible */
+button[data-baseweb="tab"] p, button[role="tab"] p, .stTabs p {
+    color: #1e293b !important;
+}
+/* Active Tab Color */
+button[data-baseweb="tab"][aria-selected="true"] p, button[role="tab"][aria-selected="true"] p {
+    color: #4f46e5 !important;
+    font-weight: 800 !important;
+}
+
+/* Progress bar styling */
+.stProgress > div > div > div > div { background: linear-gradient(90deg, #4f46e5, #0ea5e9); border-radius: 12px; }
+.stProgress p, [data-testid="stProgress"] p { color: #1e293b !important; font-weight: 600 !important; }
+
+/* ========================================================= */
+/* KUIS ANATOMI STYLES                                       */
+/* ========================================================= */
+.level-card { 
+    background: rgba(255, 255, 255, 0.8); padding: 32px 24px; border-radius: 24px; 
+    text-align: center; box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.04); 
+    border: 1px solid rgba(255,255,255,1); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    margin-bottom: 24px; backdrop-filter: blur(10px);
+}
+.level-card.locked { opacity: 0.7; background-color: rgba(241, 245, 249, 0.5); filter: grayscale(100%); border-color: rgba(226, 232, 240, 0.5); }
+.level-card.unlocked { cursor: pointer; position: relative; }
+.level-card.unlocked::after {
+    content: ''; position: absolute; inset: -2px; border-radius: 26px;
+    background: linear-gradient(135deg, #4f46e5, #0ea5e9); z-index: -1;
+    opacity: 0; transition: opacity 0.3s ease;
+}
+.level-card.unlocked:hover { transform: translateY(-8px); }
+.level-card.unlocked:hover::after { opacity: 1; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(1) label::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(1)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-layout-dashboard%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523D6E4FF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Crect%20width%3D%227%22%20height%3D%229%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%221%22%20/%3E%20%20%3Crect%20width%3D%227%22%20height%3D%225%22%20x%3D%2214%22%20y%3D%223%22%20rx%3D%221%22%20/%3E%20%20%3Crect%20width%3D%227%22%20height%3D%229%22%20x%3D%2214%22%20y%3D%2212%22%20rx%3D%221%22%20/%3E%20%20%3Crect%20width%3D%227%22%20height%3D%225%22%20x%3D%223%22%20y%3D%2216%22%20rx%3D%221%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(1) label:hover::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(1):hover::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-layout-dashboard%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523FFFFFF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Crect%20width%3D%227%22%20height%3D%229%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%221%22%20/%3E%20%20%3Crect%20width%3D%227%22%20height%3D%225%22%20x%3D%2214%22%20y%3D%223%22%20rx%3D%221%22%20/%3E%20%20%3Crect%20width%3D%227%22%20height%3D%229%22%20x%3D%2214%22%20y%3D%2212%22%20rx%3D%221%22%20/%3E%20%20%3Crect%20width%3D%227%22%20height%3D%225%22%20x%3D%223%22%20y%3D%2216%22%20rx%3D%221%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(1) label:has(input:checked)::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(1):has(input:checked)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-layout-dashboard%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%252322D3EE%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Crect%20width%3D%227%22%20height%3D%229%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%221%22%20/%3E%20%20%3Crect%20width%3D%227%22%20height%3D%225%22%20x%3D%2214%22%20y%3D%223%22%20rx%3D%221%22%20/%3E%20%20%3Crect%20width%3D%227%22%20height%3D%229%22%20x%3D%2214%22%20y%3D%2212%22%20rx%3D%221%22%20/%3E%20%20%3Crect%20width%3D%227%22%20height%3D%225%22%20x%3D%223%22%20y%3D%2216%22%20rx%3D%221%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(2) label::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(2)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-heart-pulse%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523D6E4FF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M19%2014c1.49-1.46%203-3.21%203-5.5A5.5%205.5%200%200%200%2016.5%203c-1.76%200-3%20.5-4.5%202-1.5-1.5-2.74-2-4.5-2A5.5%205.5%200%200%200%202%208.5c0%202.3%201.5%204.05%203%205.5l7%207Z%22%20/%3E%20%20%3Cpath%20d%3D%22M3.22%2012H9.5l.5-1%202%204.5%202-7%201.5%203.5h5.27%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(2) label:hover::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(2):hover::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-heart-pulse%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523FFFFFF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M19%2014c1.49-1.46%203-3.21%203-5.5A5.5%205.5%200%200%200%2016.5%203c-1.76%200-3%20.5-4.5%202-1.5-1.5-2.74-2-4.5-2A5.5%205.5%200%200%200%202%208.5c0%202.3%201.5%204.05%203%205.5l7%207Z%22%20/%3E%20%20%3Cpath%20d%3D%22M3.22%2012H9.5l.5-1%202%204.5%202-7%201.5%203.5h5.27%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(2) label:has(input:checked)::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(2):has(input:checked)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-heart-pulse%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%252322D3EE%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M19%2014c1.49-1.46%203-3.21%203-5.5A5.5%205.5%200%200%200%2016.5%203c-1.76%200-3%20.5-4.5%202-1.5-1.5-2.74-2-4.5-2A5.5%205.5%200%200%200%202%208.5c0%202.3%201.5%204.05%203%205.5l7%207Z%22%20/%3E%20%20%3Cpath%20d%3D%22M3.22%2012H9.5l.5-1%202%204.5%202-7%201.5%203.5h5.27%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(3) label::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(3)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-brain-circuit%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523D6E4FF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M12%204.5a2.5%202.5%200%200%200-4.96-.46%202.5%202.5%200%200%200-1.98%203%202.5%202.5%200%200%200-1.32%204.24%203%203%200%200%200%20.34%205.58%202.5%202.5%200%200%200%202.96%203.08%202.5%202.5%200%200%200%204.91.05L12%2020V4.5Z%22%20/%3E%20%20%3Cpath%20d%3D%22M16%208V5c0-1.1.9-2%202-2%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2013h4%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2018h6a2%202%200%200%201%202%202v1%22%20/%3E%20%20%3Cpath%20d%3D%22M12%208h8%22%20/%3E%20%20%3Cpath%20d%3D%22M20.5%208a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%20%20%3Cpath%20d%3D%22M16.5%2013a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%20%20%3Cpath%20d%3D%22M20.5%2021a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%20%20%3Cpath%20d%3D%22M18.5%203a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(3) label:hover::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(3):hover::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-brain-circuit%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523FFFFFF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M12%204.5a2.5%202.5%200%200%200-4.96-.46%202.5%202.5%200%200%200-1.98%203%202.5%202.5%200%200%200-1.32%204.24%203%203%200%200%200%20.34%205.58%202.5%202.5%200%200%200%202.96%203.08%202.5%202.5%200%200%200%204.91.05L12%2020V4.5Z%22%20/%3E%20%20%3Cpath%20d%3D%22M16%208V5c0-1.1.9-2%202-2%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2013h4%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2018h6a2%202%200%200%201%202%202v1%22%20/%3E%20%20%3Cpath%20d%3D%22M12%208h8%22%20/%3E%20%20%3Cpath%20d%3D%22M20.5%208a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%20%20%3Cpath%20d%3D%22M16.5%2013a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%20%20%3Cpath%20d%3D%22M20.5%2021a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%20%20%3Cpath%20d%3D%22M18.5%203a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(3) label:has(input:checked)::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(3):has(input:checked)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-brain-circuit%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%252322D3EE%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M12%204.5a2.5%202.5%200%200%200-4.96-.46%202.5%202.5%200%200%200-1.98%203%202.5%202.5%200%200%200-1.32%204.24%203%203%200%200%200%20.34%205.58%202.5%202.5%200%200%200%202.96%203.08%202.5%202.5%200%200%200%204.91.05L12%2020V4.5Z%22%20/%3E%20%20%3Cpath%20d%3D%22M16%208V5c0-1.1.9-2%202-2%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2013h4%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2018h6a2%202%200%200%201%202%202v1%22%20/%3E%20%20%3Cpath%20d%3D%22M12%208h8%22%20/%3E%20%20%3Cpath%20d%3D%22M20.5%208a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%20%20%3Cpath%20d%3D%22M16.5%2013a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%20%20%3Cpath%20d%3D%22M20.5%2021a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%20%20%3Cpath%20d%3D%22M18.5%203a.5.5%200%201%201-1%200%20.5.5%200%200%201%201%200Z%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(4) label::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(4)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-settings%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523D6E4FF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M12.22%202h-.44a2%202%200%200%200-2%202v.18a2%202%200%200%201-1%201.73l-.43.25a2%202%200%200%201-2%200l-.15-.08a2%202%200%200%200-2.73.73l-.22.38a2%202%200%200%200%20.73%202.73l.15.1a2%202%200%200%201%201%201.72v.51a2%202%200%200%201-1%201.74l-.15.09a2%202%200%200%200-.73%202.73l.22.38a2%202%200%200%200%202.73.73l.15-.08a2%202%200%200%201%202%200l.43.25a2%202%200%200%201%201%201.73V20a2%202%200%200%200%202%202h.44a2%202%200%200%200%202-2v-.18a2%202%200%200%201%201-1.73l.43-.25a2%202%200%200%201%202%200l.15.08a2%202%200%200%200%202.73-.73l.22-.39a2%202%200%200%200-.73-2.73l-.15-.08a2%202%200%200%201-1-1.74v-.5a2%202%200%200%201%201-1.74l.15-.09a2%202%200%200%200%20.73-2.73l-.22-.38a2%202%200%200%200-2.73-.73l-.15.08a2%202%200%200%201-2%200l-.43-.25a2%202%200%200%201-1-1.73V4a2%202%200%200%200-2-2z%22%20/%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(4) label:hover::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(4):hover::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-settings%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523FFFFFF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M12.22%202h-.44a2%202%200%200%200-2%202v.18a2%202%200%200%201-1%201.73l-.43.25a2%202%200%200%201-2%200l-.15-.08a2%202%200%200%200-2.73.73l-.22.38a2%202%200%200%200%20.73%202.73l.15.1a2%202%200%200%201%201%201.72v.51a2%202%200%200%201-1%201.74l-.15.09a2%202%200%200%200-.73%202.73l.22.38a2%202%200%200%200%202.73.73l.15-.08a2%202%200%200%201%202%200l.43.25a2%202%200%200%201%201%201.73V20a2%202%200%200%200%202%202h.44a2%202%200%200%200%202-2v-.18a2%202%200%200%201%201-1.73l.43-.25a2%202%200%200%201%202%200l.15.08a2%202%200%200%200%202.73-.73l.22-.39a2%202%200%200%200-.73-2.73l-.15-.08a2%202%200%200%201-1-1.74v-.5a2%202%200%200%201%201-1.74l.15-.09a2%202%200%200%200%20.73-2.73l-.22-.38a2%202%200%200%200-2.73-.73l-.15.08a2%202%200%200%201-2%200l-.43-.25a2%202%200%200%201-1-1.73V4a2%202%200%200%200-2-2z%22%20/%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(4) label:has(input:checked)::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(4):has(input:checked)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-settings%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%252322D3EE%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M12.22%202h-.44a2%202%200%200%200-2%202v.18a2%202%200%200%201-1%201.73l-.43.25a2%202%200%200%201-2%200l-.15-.08a2%202%200%200%200-2.73.73l-.22.38a2%202%200%200%200%20.73%202.73l.15.1a2%202%200%200%201%201%201.72v.51a2%202%200%200%201-1%201.74l-.15.09a2%202%200%200%200-.73%202.73l.22.38a2%202%200%200%200%202.73.73l.15-.08a2%202%200%200%201%202%200l.43.25a2%202%200%200%201%201%201.73V20a2%202%200%200%200%202%202h.44a2%202%200%200%200%202-2v-.18a2%202%200%200%201%201-1.73l.43-.25a2%202%200%200%201%202%200l.15.08a2%202%200%200%200%202.73-.73l.22-.39a2%202%200%200%200-.73-2.73l-.15-.08a2%202%200%200%201-1-1.74v-.5a2%202%200%200%201%201-1.74l.15-.09a2%202%200%200%200%20.73-2.73l-.22-.38a2%202%200%200%200-2.73-.73l-.15.08a2%202%200%200%201-2%200l-.43-.25a2%202%200%200%201-1-1.73V4a2%202%200%200%200-2-2z%22%20/%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(5) label::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(5)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-help-circle%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523D6E4FF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20/%3E%20%20%3Cpath%20d%3D%22M9.09%209a3%203%200%200%201%205.83%201c0%202-3%203-3%203%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2017h.01%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(5) label:hover::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(5):hover::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-help-circle%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523FFFFFF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20/%3E%20%20%3Cpath%20d%3D%22M9.09%209a3%203%200%200%201%205.83%201c0%202-3%203-3%203%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2017h.01%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(5) label:has(input:checked)::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(5):has(input:checked)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-help-circle%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%252322D3EE%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20/%3E%20%20%3Cpath%20d%3D%22M9.09%209a3%203%200%200%201%205.83%201c0%202-3%203-3%203%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2017h.01%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(6) label::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(6)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-info%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523D6E4FF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2016v-4%22%20/%3E%20%20%3Cpath%20d%3D%22M12%208h.01%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(6) label:hover::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(6):hover::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-info%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523FFFFFF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2016v-4%22%20/%3E%20%20%3Cpath%20d%3D%22M12%208h.01%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(6) label:has(input:checked)::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(6):has(input:checked)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-info%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%252322D3EE%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20/%3E%20%20%3Cpath%20d%3D%22M12%2016v-4%22%20/%3E%20%20%3Cpath%20d%3D%22M12%208h.01%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(7) label::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(7)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-user%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523D6E4FF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M19%2021v-2a4%204%200%200%200-4-4H9a4%204%200%200%200-4%204v2%22%20/%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%224%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(7) label:hover::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(7):hover::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-user%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523FFFFFF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M19%2021v-2a4%204%200%200%200-4-4H9a4%204%200%200%200-4%204v2%22%20/%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%224%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(7) label:has(input:checked)::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(7):has(input:checked)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-user%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%252322D3EE%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M19%2021v-2a4%204%200%200%200-4-4H9a4%204%200%200%200-4%204v2%22%20/%3E%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%224%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(8) label::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(8)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-log-out%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523D6E4FF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M9%2021H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2h4%22%20/%3E%20%20%3Cpolyline%20points%3D%2216%2017%2021%2012%2016%207%22%20/%3E%20%20%3Cline%20x1%3D%2221%22%20x2%3D%229%22%20y1%3D%2212%22%20y2%3D%2212%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(8) label:hover::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(8):hover::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-log-out%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%2523FFFFFF%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M9%2021H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2h4%22%20/%3E%20%20%3Cpolyline%20points%3D%2216%2017%2021%2012%2016%207%22%20/%3E%20%20%3Cline%20x1%3D%2221%22%20x2%3D%229%22%20y1%3D%2212%22%20y2%3D%2212%22%20/%3E%3C/svg%3E') !important; }
+[data-testid="stRadio"] div[role="radiogroup"] > div:nth-child(8) label:has(input:checked)::before, [data-testid="stRadio"] div[role="radiogroup"] > label:nth-child(8):has(input:checked)::before { background-image: url('data:image/svg+xml;utf8,%3C%21--%20%40license%20lucide-static%20v0.330.0%20-%20ISC%20--%3E%3Csvg%20%20class%3D%22lucide%20lucide-log-out%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20width%3D%2222%22%20%20height%3D%2222%22%20%20viewBox%3D%220%200%2024%2024%22%20%20fill%3D%22none%22%20%20stroke%3D%22%252322D3EE%22%20%20stroke-width%3D%222%22%20%20stroke-linecap%3D%22round%22%20%20stroke-linejoin%3D%22round%22%3E%20%20%3Cpath%20d%3D%22M9%2021H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2h4%22%20/%3E%20%20%3Cpolyline%20points%3D%2216%2017%2021%2012%2016%207%22%20/%3E%20%20%3Cline%20x1%3D%2221%22%20x2%3D%229%22%20y1%3D%2212%22%20y2%3D%2212%22%20/%3E%3C/svg%3E') !important; }
+
+/* Super aggressive hide for native radio circle */
+[data-testid="stRadio"] div[role="radiogroup"] label > div:not(:last-child),
+[data-testid="stRadio"] div[role="radiogroup"] label > div:not([data-testid="stMarkdownContainer"]):not(:last-of-type),
+[data-testid="stRadio"] div[role="radiogroup"] label > span:not(:last-child) {
+    display: none !important;
+}
+[data-testid="stRadio"] div[role="radiogroup"] label input[type="radio"] {
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    position: absolute;
+    left: -9999px;
+}
+
+/* Hide Streamlit Header, Deploy Button, and Main Menu */
+header {
+    display: none !important;
+    visibility: hidden !important;
+}
+[data-testid="stHeader"] {
+    display: none !important;
+}
+[data-testid="stToolbar"] {
+    display: none !important;
+}
+#MainMenu {
+    display: none !important;
+}
+footer {
+    display: none !important;
+}
+
+/* Reduce top padding of main container to push content up */
+[data-testid="stAppViewBlockContainer"],
+[data-testid="block-container"],
+.main .block-container {
+    padding-top: 1.5rem !important;
+}
+
+/* Extra force to push main container up */
+.block-container,
+div[data-testid="stAppViewBlockContainer"],
+div[data-testid="block-container"] {
+    padding-top: 1rem !important;
+    margin-top: -20px !important;
+}
+
+/* Sembunyikan ikon anchor link bawaan Streamlit pada judul card */
+.stMarkdown a.header-anchor {
+    display: none !important;
+}
+.stMarkdown h1 a, .stMarkdown h2 a, .stMarkdown h3 a, .stMarkdown h4 a {
+    display: none !important;
+}
+
+/* ========================================================= */
+/* RESPONSIVE DESIGN (TABLET & MOBILE)                       */
+/* ========================================================= */
+
+/* Tablet (Max 992px) */
+@media (max-width: 992px) {
+    /* Hero Section */
+    h1, .stMarkdown h1 { font-size: 2.5rem !important; }
+    .dash-title { font-size: 2rem !important; }
+    
+    /* Stats & Features */
+    .stat-card { padding: 16px 12px !important; }
+    .stat-val { font-size: 1.8rem !important; }
+    .feat-card { padding: 20px !important; }
+    
+    /* Timeline */
+    .timeline-container { 
+        flex-direction: column !important; 
+        align-items: center !important; 
+        gap: 16px !important;
+        padding: 20px !important;
+    }
+    .timeline-step { 
+        width: 100% !important; 
+        max-width: 400px;
+        margin-bottom: 8px !important; 
+    }
+    .timeline-container > div:not(.timeline-step) { 
+        transform: rotate(90deg) !important;
+        margin: 10px 0 !important;
+    }
+}
+
+/* Mobile (Max 768px) */
+@media (max-width: 768px) {
+    /* Typography */
+    h1, .stMarkdown h1 { font-size: 2rem !important; }
+    .dash-title { font-size: 1.6rem !important; }
+    p { font-size: 1rem !important; line-height: 1.5 !important; }
+    
+    /* Force Streamlit Columns to Stack (Overrides default 576px breakpoint) */
+    [data-testid="column"] {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+        min-width: 100% !important;
+        margin-bottom: 16px !important;
+    }
+    
+    /* Glass Cards & Containers */
+    .glass-card, .feat-card, .stat-card {
+        padding: 20px 16px !important;
+        margin: 8px 0 !important;
+        width: 100% !important;
+    }
+    
+    /* Quiz HUD Mobile Fix */
+    div[style*="gap: 40px;"] {
+        flex-direction: column !important;
+        gap: 16px !important;
+        width: 100% !important;
+    }
+    div[style*="justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.7)"] {
+        flex-direction: column !important;
+        gap: 20px !important;
+        padding: 16px !important;
+        text-align: center !important;
+    }
+    div[style*="width: 2px;"] {
+        width: 100% !important;
+        height: 2px !important;
+        background: linear-gradient(to right, transparent, #cbd5e1, transparent) !important;
+    }
+    
+    /* Hide specific desktop-only arrows */
+    .timeline-container > div:not(.timeline-step) { display: none !important; }
+    
+    /* Technology Badges */
+    .tech-badge {
+        font-size: 0.85rem !important;
+        padding: 8px 16px !important;
+        margin: 6px !important;
+    }
+    
+    /* Uploader Area */
+    [data-testid="stFileUploadDropzone"] { 
+        padding: 16px 12px !important;
+    }
+    
+    /* Sidebar Headers */
+    .sb-header-native {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 12px !important;
+    }
+    
+    /* Quiz Map Header */
+    div[style*="padding: 40px;"] {
+        padding: 24px 16px !important;
+    }
+    div[style*="font-size: 2.8rem;"] {
+        font-size: 1.8rem !important;
+    }
+    div[style*="font-size: 3rem;"] {
+        font-size: 2rem !important;
+    }
+}
+
+/* Very Small Devices (Max 480px) */
+@media (max-width: 480px) {
+    h1, .stMarkdown h1 { font-size: 1.8rem !important; }
+    .dash-title { font-size: 1.4rem !important; }
+    .stat-val { font-size: 1.5rem !important; }
+    .level-card { padding: 16px !important; }
+    .level-card h3 { font-size: 1.4rem !important; }
+    .level-card h4 { font-size: 1.1rem !important; }
+}
